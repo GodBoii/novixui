@@ -23,9 +23,26 @@ export function Example() {
 
 Configure Tailwind to scan your app and the installed package's dist directory.
 
-## Develop locally
+## Contributor playground
 
-Use Node.js 22 or newer and Bun 1.5 or newer.
+Use Node.js 22.12+ and Bun 1.5+ from the repository root.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Open the local URL Vite prints. No account, environment file or package build is required.
+
+- **React** renders working examples directly from the library source. Edit [Button.tsx](playground/demos/Button.tsx) or its [implementation](packages/react/src/ui/button.tsx) and save to see the change.
+- **Catalog** previews static HTML variants. **Elements** renders the gallery examples and their supplied snippets. Some snippets are partial. Use the source files for complete implementations.
+- Press **/** to filter the current section. Switch light and dark modes, reset a demo, or narrow the preview to check wrapping. The width controls resize the preview area, not the browser viewport.
+
+To add a React demo, create `playground/demos/ComponentName.tsx` with a default React component export. Import from `@novix-ui/react`. The playground discovers the file and displays its source automatically. Keep the demo self-contained and do not include credentials or user data.
+
+Run `bun run check:playground` and `bun run build:playground` before submitting. These checks are separate from building the library.
+
+## Library checks
 
 ```sh
 bun install --frozen-lockfile

@@ -13,6 +13,15 @@ jobs:
           node-version: 22
       - run: bun install --frozen-lockfile
       - run: bun run test
+      - run: bun run check:playground
+      - run: bun run build:playground
+      - name: Check contributor dev server
+        run: |
+          bun run dev --host 127.0.0.1 --port 5173 --strictPort &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5173/ | grep -q '/main.tsx'
+          curl -fsS http://127.0.0.1:5173/Playground.tsx > /dev/null
       - run: bun run build
       - run: bun run check:package
       - run: cd packages/react && npm pack --dry-run
