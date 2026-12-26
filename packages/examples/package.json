@@ -1,0 +1,96 @@
+{
+  "type": "module",
+  "license": "MIT",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "@novix-ui/examples",
+  "private": true,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js"
+    },
+    "./jsx": {
+      "types": "./dist/jsx.d.ts",
+      "import": "./dist/jsx.js"
+    },
+    "./elements": {
+      "types": "./dist/elements.d.ts",
+      "import": "./dist/elements.js"
+    },
+    "./base": {
+      "types": "./dist/base.d.ts",
+      "import": "./dist/base.js"
+    },
+    "./more": {
+      "types": "./dist/more.d.ts",
+      "import": "./dist/more.js"
+    },
+    "./five": {
+      "types": "./dist/five.d.ts",
+      "import": "./dist/five.js"
+    },
+    "./studio-buttons": {
+      "types": "./dist/studio-buttons.d.ts",
+      "import": "./dist/studio-buttons.js"
+    },
+    "./studio-cards": {
+      "types": "./dist/studio-cards.d.ts",
+      "import": "./dist/studio-cards.js"
+    },
+    "./studio-checkboxes": {
+      "types": "./dist/studio-checkboxes.d.ts",
+      "import": "./dist/studio-checkboxes.js"
+    },
+    "./studio-forms": {
+      "types": "./dist/studio-forms.d.ts",
+      "import": "./dist/studio-forms.js"
+    },
+    "./studio-inputs": {
+      "types": "./dist/studio-inputs.d.ts",
+      "import": "./dist/studio-inputs.js"
+    },
+    "./studio-kits": {
+      "types": "./dist/studio-kits.d.ts",
+      "import": "./dist/studio-kits.js"
+    },
+    "./studio-loaders": {
+      "types": "./dist/studio-loaders.d.ts",
+      "import": "./dist/studio-loaders.js"
+    },
+    "./studio-patterns": {
+      "types": "./dist/studio-patterns.d.ts",
+      "import": "./dist/studio-patterns.js"
+    },
+    "./studio-radios": {
+      "types": "./dist/studio-radios.d.ts",
+      "import": "./dist/studio-radios.js"
+    },
+    "./studio-toggles": {
+      "types": "./dist/studio-toggles.d.ts",
+      "import": "./dist/studio-toggles.js"
+    },
+    "./studio-tooltips": {
+      "types": "./dist/studio-tooltips.d.ts",
+      "import": "./dist/studio-tooltips.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup"
+  },
+  "dependencies": {},
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false
+}
