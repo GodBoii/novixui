@@ -1,26 +1,153 @@
 <h1 align="center">Novix UI</h1>
 
 <p align="center">
-  A React component library for building interfaces with TypeScript and Tailwind CSS.
+  React 19 components for TypeScript and Tailwind CSS v4, with light and dark themes.
 </p>
 
 <p align="center">
+  <a href="https://www.npmjs.com/package/@novix-ui/react"><img src="https://img.shields.io/npm/v/@novix-ui/react?label=React" alt="Novix UI React package on npm"></a>
+  <a href="https://www.npmjs.com/package/@novix-ui/cli"><img src="https://img.shields.io/npm/v/@novix-ui/cli?label=CLI" alt="Novix UI CLI on npm"></a>
   <a href="https://github.com/Pcmhacker-piro/novixui/actions/workflows/ci.yml"><img src="https://github.com/Pcmhacker-piro/novixui/actions/workflows/ci.yml/badge.svg?branch=main" alt="Library checks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2563eb" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://novixui.com">Website</a> ·
-  <a href="#contributor-playground">Try it locally</a> ·
-  <a href="#use-novix-ui-in-your-app">Use it in your app</a> ·
+  <a href="https://www.novixui.com/docs">Documentation</a> ·
+  <a href="#use-novix-ui-in-your-app">Quick start</a> ·
+  <a href="#novix-ui-cli">CLI</a> ·
+  <a href="#contributor-playground">Playground</a> ·
   <a href="#contributing">Contribute</a>
 </p>
 
-## What’s inside
+## Use Novix UI in your app
 
-The [React library](packages/react/src/ui) includes components like buttons, calendars, and dialogs. They share the same colors, spacing, and motion, so you can combine them in light and dark themes.
+Install [`@novix-ui/react`](https://www.npmjs.com/package/@novix-ui/react) to use components such as buttons, dialogs and calendars. You can import them directly in your app. The [CLI](#novix-ui-cli) is optional.
 
-The [playground](playground) lets you try the components, read the code, and see your edits as you save. It runs on your computer without an account, API keys, or a database.
+This example uses **Node.js 22 or later**, **React 19**, **React DOM 19** and a working **Tailwind CSS v4** setup. The file names follow a Vite app.
+
+### 1. Install the package
+
+Run this in your app folder. The example uses a bookmark icon from `lucide-react`.
+
+```sh
+npm i @novix-ui/react@2.0.0 lucide-react
+```
+
+<details>
+<summary>Using pnpm, Bun or Yarn?</summary>
+
+Run the command for your package manager.
+
+**pnpm**
+
+```sh
+pnpm add @novix-ui/react@2.0.0 lucide-react
+```
+
+**Bun**
+
+```sh
+bun add @novix-ui/react@2.0.0 lucide-react
+```
+
+**Yarn**
+
+```sh
+yarn add @novix-ui/react@2.0.0 lucide-react
+```
+
+</details>
+
+### 2. Add the styles
+
+In `src/index.css`, replace the existing `@import "tailwindcss";` with these two lines.
+
+```css
+@import "@novix-ui/react/styles.css";
+@source "./";
+```
+
+Novix UI includes Tailwind and scans the library’s components. The second line tells Tailwind to scan your `src` folder too. Add another `@source` path for any templates outside that folder.
+
+Import the stylesheet once in `src/main.tsx`.
+
+```tsx
+import "./index.css";
+```
+
+### 3. Try a bookmark button
+
+Paste this into `src/App.tsx` in a fresh Vite app. Click **Bookmark** to toggle the icon and button style.
+
+```tsx
+import { useState } from "react";
+import { Button, ThemeProvider } from "@novix-ui/react";
+import { Bookmark } from "lucide-react";
+
+export default function App() {
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <ThemeProvider defaultTheme="system">
+      <Button
+        type="button"
+        aria-pressed={saved}
+        variant={saved ? "accent" : "outline"}
+        leadingIcon={
+          <Bookmark
+            aria-hidden="true"
+            className="size-4"
+            fill={saved ? "currentColor" : "none"}
+          />
+        }
+        onClick={() => setSaved((value) => !value)}
+      >
+        Bookmark
+      </Button>
+    </ThemeProvider>
+  );
+}
+```
+
+The button keeps its state until you reload. In an existing app, place `ThemeProvider` once near the root. See the [installation guide](https://www.novixui.com/docs/installation) or explore the [Dialog](playground/demos/Dialog.tsx), [Select](playground/demos/Select.tsx) and [Tabs](playground/demos/Tabs.tsx) demos.
+
+## Novix UI CLI
+
+The [CLI](https://www.npmjs.com/package/@novix-ui/cli) can generate the stylesheet and local component imports. Run it from your app folder after installing the React package.
+
+**For a new setup**, run `init` to create `src/novix.css`. Import `./novix.css` once in `src/main.tsx` and remove any duplicate Tailwind import. If you followed the manual CSS setup above, skip this step.
+
+```sh
+npx @novix-ui/cli@2.0.0 init
+```
+
+**Find a component** and preview the files before writing them.
+
+```sh
+npx @novix-ui/cli@2.0.0 list
+npx @novix-ui/cli@2.0.0 search button
+npx @novix-ui/cli@2.0.0 add button card --dry-run
+```
+
+**Create local imports** when you’re ready. Add `--js` for JavaScript.
+
+```sh
+npx @novix-ui/cli@2.0.0 add button card
+```
+
+This creates small files under `src/nova/ui/` that re-export the installed components. For example, in `src/App.tsx` you can now use `import { Button } from "./nova/ui/button";`. Update the React package to get component fixes.
+
+If you used `init`, check your dependencies and generated stylesheet with `doctor`. It looks for `src/novix.css` specifically.
+
+```sh
+npx @novix-ui/cli@2.0.0 doctor
+```
+
+**Upgrading from v1?** Review the [migration guide](https://www.novixui.com/docs/release) and [CLI changes](packages/cli/README.md) before updating scripts.
+
+## Contributor playground
+
+The [contributor playground](playground) lets you try the components, read the code, and see your edits as you save. It runs on your computer without an account, API keys, or a database.
 
 | Choose a section | What you’ll find |
 | --- | --- |
@@ -30,7 +157,7 @@ The [playground](playground) lets you try the components, read the code, and see
 
 The [React exports](packages/react/src/ui/index.ts) list the components you can import into your app. The catalog and gallery are separate collections of examples.
 
-## Contributor playground
+### Run the playground
 
 You’ll need **Node.js 22.12+** and **Bun 1.5+**. Run these commands in your terminal.
 
@@ -52,79 +179,6 @@ Open the local link that Vite prints in your terminal.
 The **Add item** button should now have an outline. Switch between light and dark mode to see how it looks in each theme.
 
 Want to see how the button works? The [demo](playground/demos/Button.tsx) handles the counter. The [component](packages/react/src/ui/button.tsx) defines the styles, sizes, and loading state.
-
-## Use Novix UI in your app
-
-`@novix-ui/react` is still in development. You can try a local build in an app that uses **React 19**, **React DOM 19**, and **Tailwind CSS v4**.
-
-### 1. Build the package
-
-After cloning the repository and installing dependencies, run these commands from the `novixui` folder.
-
-```sh
-bun run build
-(cd packages/react && npm pack)
-```
-
-You’ll find the `.tgz` file in `packages/react`. Use the filename printed by `npm pack` in the next step.
-
-### 2. Install it in your app
-
-Open a terminal in **your app’s folder**. This example assumes your app and `novixui` are in the same parent folder. Adjust the path and filename as needed.
-
-```sh
-npm install ../novixui/packages/react/novix-ui-react-2.0.0.tgz
-```
-
-### 3. Add the styles
-
-In `src/index.css`, replace `@import "tailwindcss";` with these two lines.
-
-```css
-@import "@novix-ui/react/styles.css";
-@source "./";
-```
-
-Novix UI already imports Tailwind. The second line tells Tailwind to scan the files in `src`. If your templates live elsewhere, add an `@source` line for each extra folder.
-
-Import `src/index.css` once in your app’s entry file.
-
-### 4. Try a bookmark button
-
-Save this as `src/BookmarkButton.tsx` and render `<BookmarkButton />` on a page. Click it to switch between the outline and accent styles.
-
-```tsx
-import { useState } from "react";
-import { Button } from "@novix-ui/react";
-
-export function BookmarkButton() {
-  const [saved, setSaved] = useState(false);
-
-  return (
-    <Button
-      type="button"
-      aria-pressed={saved}
-      variant={saved ? "accent" : "outline"}
-      onClick={() => setSaved((value) => !value)}
-    >
-      Bookmark
-    </Button>
-  );
-}
-```
-
-The button remembers its state until you reload the page. For more examples, see [Dialog](playground/demos/Dialog.tsx), [Select](playground/demos/Select.tsx), and [Tabs](playground/demos/Tabs.tsx).
-
-## Novix UI CLI
-
-The [CLI](packages/cli) can set up the stylesheet and create local imports for components. Run it from the repository root to see which components are available.
-
-```sh
-node packages/cli/bin/novix.js list
-node packages/cli/bin/novix.js search button
-```
-
-Already using v1? Read the [React migration notes](packages/react/README.md) and [CLI changes](packages/cli/README.md) before upgrading.
 
 ## Contributing
 
