@@ -1,0 +1,24 @@
+name: Documentation improvement
+description: Flag an unclear instruction, missing example or outdated command.
+title: "[Docs] "
+labels: [documentation]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File or page and section
+      placeholder: README.md — Run the playground
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: What was missing or confusing?
+      description: Mention the instruction or example you tried and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or example
+      description: Share a correction if you have one.

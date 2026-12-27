@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a reproducible problem in a component, the CLI or the playground.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing issues](https://github.com/Pcmhacker-piro/novixui/issues) first.
+        Remove credentials, account details and private code from examples and screenshots.
+        For security problems, follow the [security policy](https://github.com/Pcmhacker-piro/novixui/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does the bug happen?
+      options:
+        - React package
+        - CLI
+        - Contributor playground
+        - Examples or styles
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Versions and environment
+      placeholder: "@novix-ui/react 2.0.0, React 19, Vite, Chrome on Android"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce it?
+      description: Include the component name, exact steps and a small example or public reproduction link.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+      description: Include any relevant error text or a cropped screenshot.
+    validations:
+      required: true

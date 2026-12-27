@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest a new component, CLI command or improvement to an existing API.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Check the existing components and open issues for a similar proposal before submitting.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to build?
+      description: Describe a specific use case and what makes it difficult today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work?
+      description: A small JSX example, CLI command or sketch can help.
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: What should we consider?
+      description: Include alternatives, accessibility needs or potential breaking changes.

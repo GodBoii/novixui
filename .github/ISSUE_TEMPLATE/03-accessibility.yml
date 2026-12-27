@@ -1,0 +1,29 @@
+name: Accessibility issue
+description: Report a barrier affecting keyboard navigation, screen readers, contrast or motion.
+title: "[Accessibility] "
+labels: [accessibility]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component, demo or page
+      placeholder: Dialog in the contributor playground
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What action is difficult or impossible?
+      description: Describe the steps and what should happen. Include key presses or spoken output if useful.
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or assistive technology
+      placeholder: Safari with VoiceOver on macOS, dark theme
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional context
+      description: An optional contrast measurement, audit result or screenshot with personal information removed.

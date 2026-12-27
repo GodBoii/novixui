@@ -1,0 +1,52 @@
+name: SSoC contributor task
+description: Propose a focused task with a starting point and clear acceptance criteria.
+title: "[SSoC] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search for an existing issue before proposing a new one. To work on an existing task, comment on that issue.
+        Keep the scope within this public repository. Maintainers review the proposal and apply difficulty labels.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Components and themes
+        - CLI
+        - Playground and examples
+        - Accessibility
+        - Documentation
+        - Tests and tooling
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should a contributor improve?
+      description: Describe the current behavior, who it affects and the desired outcome. Include steps to confirm it.
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Where should a contributor start?
+      placeholder: playground/demos/Button.tsx and the Button demo
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How will we know the work is complete?
+      description: List observable outcomes, a test or manual check, and any scope limits.
+      placeholder: |
+        - [ ] The example demonstrates the documented behavior.
+        - [ ] Keyboard interaction works in light and dark themes.
+        - [ ] A focused test passes.
+    validations:
+      required: true
+  - type: textarea
+    id: guidance
+    attributes:
+      label: Helpful context for a first-time contributor
+      description: Include relevant docs, skills or setup tips. Leave out secrets and private links.
