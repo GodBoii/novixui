@@ -24,4 +24,5 @@ jobs:
           curl -fsS http://127.0.0.1:5173/Playground.tsx > /dev/null
       - run: bun run build
       - run: bun run check:package
-      - run: cd packages/react && npm pack --dry-run
+      - run: node scripts/pack-release.mjs react
+      - run: node scripts/pack-release.mjs cli

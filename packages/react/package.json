@@ -1,12 +1,12 @@
 {
   "type": "module",
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "engines": {
     "node": ">=22"
   },
   "name": "@novix-ui/react",
-  "description": "Novix UI reusable React components",
+  "description": "React 19 components, themes, icons and motion utilities for Tailwind CSS v4.",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -713,5 +713,14 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "homepage": "https://novixui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pcmhacker-piro/novixui.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/Pcmhacker-piro/novixui/issues"
   }
 }

@@ -1,0 +1,103 @@
+name: Stage an npm release
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Public package to stage
+        required: true
+        type: choice
+        options: [react, cli]
+      version:
+        description: Exact package version to confirm (without v)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: npm-stage-${{ inputs.package }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'Pcmhacker-piro/novixui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - name: Check the requested version against npm
+        env:
+          PACKAGE: ${{ inputs.package }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$PACKAGE" in react|cli) ;; *) exit 1 ;; esac
+          cd "packages/$PACKAGE"
+          test "$(node -p "require('./package.json').name")" = "@novix-ui/$PACKAGE"
+          test "$(node -p "require('./package.json').version")" = "$VERSION"
+          npm view "@novix-ui/$PACKAGE" --json --registry=https://registry.npmjs.org/ > "$RUNNER_TEMP/versions.json"
+          node -e 'const {versions} = require(process.env.RUNNER_TEMP + "/versions.json");
+            if (!Array.isArray(versions) || versions.includes(process.env.VERSION))
+              throw new Error("Cannot confirm an unused version. Check npm before continuing.")'
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run check:playground
+      - run: bun run build:playground
+      - run: bun run build
+      - run: bun run check:package
+      - name: Pack and inspect the selected package
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: node scripts/pack-release.mjs "$PACKAGE" "$RUNNER_TEMP"
+      - name: Test the archive outside the workspace
+        env:
+          PACKAGE: ${{ inputs.package }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          mkdir "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          echo '{"name":"consumer","private":true}' > package.json
+          npm install --ignore-scripts --no-fund --no-audit ../candidate.tgz
+          if [ "$PACKAGE" = cli ]; then
+            test "$(node_modules/.bin/novix --version)" = "$VERSION"
+            node_modules/.bin/novix init
+            node_modules/.bin/novix-ui add button
+            test -f src/novix.css && test -f src/nova/ui/button.ts
+          else
+            node -e 'const {createElement} = require("react");
+              const {renderToStaticMarkup} = require("react-dom/server");
+              const {Button} = require("@novix-ui/react");
+              if (!renderToStaticMarkup(createElement(Button, {}, "Ready")).includes("Ready")) throw Error("Render failed")'
+            node --input-type=module -e 'import { Button } from "@novix-ui/react/button"; if (!Button) throw Error("Missing Button")'
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-candidate
+          path: ${{ runner.temp }}/candidate.tgz
+          if-no-files-found: error
+          retention-days: 3
+
+  stage:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --global npm@11.17.0 --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-candidate
+      - name: Stage the reviewed artifact for approval on npm
+        run: npm stage publish ./candidate.tgz --ignore-scripts --access public --registry=https://registry.npmjs.org/

@@ -73,7 +73,7 @@ You’ll find the `.tgz` file in `packages/react`. Use the filename printed by `
 Open a terminal in **your app’s folder**. This example assumes your app and `novixui` are in the same parent folder. Adjust the path and filename as needed.
 
 ```sh
-npm install ../novixui/packages/react/novix-ui-react-0.1.0.tgz
+npm install ../novixui/packages/react/novix-ui-react-2.0.0.tgz
 ```
 
 ### 3. Add the styles
@@ -115,6 +115,17 @@ export function BookmarkButton() {
 
 The button remembers its state until you reload the page. For more examples, see [Dialog](playground/demos/Dialog.tsx), [Select](playground/demos/Select.tsx), and [Tabs](playground/demos/Tabs.tsx).
 
+## Novix UI CLI
+
+The [CLI](packages/cli) can set up the stylesheet and create local imports for components. Run it from the repository root to see which components are available.
+
+```sh
+node packages/cli/bin/novix.js list
+node packages/cli/bin/novix.js search button
+```
+
+Already using v1? Read the [React migration notes](packages/react/README.md) and [CLI changes](packages/cli/README.md) before upgrading.
+
 ## Contributing
 
 Start with the [contribution guide](CONTRIBUTING.md), then find the files for your change.
@@ -139,7 +150,8 @@ bun run check:playground
 bun run build:playground
 bun run build
 bun run check:package
-(cd packages/react && npm pack --dry-run)
+node scripts/pack-release.mjs react
+node scripts/pack-release.mjs cli
 ```
 
 Leave generated files, package archives, and credentials out of your commits.

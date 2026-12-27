@@ -1,0 +1,30 @@
+{
+  "name": "@novix-ui/cli",
+  "version": "2.0.0",
+  "description": "Set up Novix UI styles and add local React component imports to your app.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "novix": "bin/novix.js",
+    "novix-ui": "bin/novix.js"
+  },
+  "files": [
+    "bin/novix.js",
+    "components.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://novixui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pcmhacker-piro/novixui.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/Pcmhacker-piro/novixui/issues"
+  }
+}
