@@ -22,7 +22,9 @@ for (const width of [390, 1280]) {
     const save = page.getByRole("button", { name: "Save", exact: true });
     const undo = page.getByRole("button", { name: "Undo" });
     await expect(input).toHaveValue("Alex");
-    await expect(save).toHaveCSS("display", "inline-flex");
+    // A flex item computes inline-flex to flex. Check the rendered size too.
+    await expect(save).toHaveCSS("display", "flex");
+    await expect(save).toHaveCSS("height", "36px");
     await expect(undo).toBeDisabled();
     const surface = page.getByRole("main");
     const light = await surface.evaluate(
