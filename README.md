@@ -204,9 +204,12 @@ bun run check:playground
 bun run build:playground
 bun run build
 bun run check:package
-node scripts/pack-release.mjs react
-node scripts/pack-release.mjs cli
+bun run check:size
+bunx playwright install chromium
+bun run check:consumers
 ```
+
+The last command installs both local package archives in a temporary app, builds it with Vite and Next.js, and tests it in Chromium. See [how to read failures](CONTRIBUTING.md#understanding-the-checks) for screenshot comparisons, accessibility checks and size limits.
 
 Leave generated files, package archives, and credentials out of your commits.
 

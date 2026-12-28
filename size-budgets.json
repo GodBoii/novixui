@@ -1,0 +1,6 @@
+{
+  "Button (subpath)": { "entry": "packages/react/dist/button.js", "symbol": "Button", "limit": 13900 },
+  "Button (root)": { "entry": "packages/react/dist/index.js", "symbol": "Button", "limit": 13900 },
+  "All exports": { "entry": "packages/react/dist/index.js", "limit": 225000 },
+  "Stylesheet source": { "entry": "packages/react/dist/styles.css", "limit": 6600 }
+}

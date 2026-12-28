@@ -7,7 +7,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -24,5 +28,15 @@ jobs:
           curl -fsS http://127.0.0.1:5173/Playground.tsx > /dev/null
       - run: bun run build
       - run: bun run check:package
-      - run: node scripts/pack-release.mjs react
-      - run: node scripts/pack-release.mjs cli
+      - run: bun run check:size
+      - run: bunx playwright install --with-deps chromium
+      - name: Test both packed packages in Vite and Next.js
+        run: bun run check:consumers
+      - name: Keep visual differences for review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: component-diffs
+          path: test-results/**/*.png
+          if-no-files-found: ignore
+          retention-days: 7

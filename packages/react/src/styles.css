@@ -1,6 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../dist";
 @import "tw-animate-css";
+@source "../dist";
 
 /* ============================================================
  * Novix UI — Foundation Design Tokens

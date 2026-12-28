@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    groups:
+      compatible-dependencies:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: "npm"
+    directory: "/tests/consumer"
+    ignore:
+      # The visual reference changes only with explicit review.
+      - dependency-name: "@novix-ui/*"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    groups:
+      consumer-toolchain:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]

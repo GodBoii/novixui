@@ -51,6 +51,18 @@ jobs:
       - run: bun run build:playground
       - run: bun run build
       - run: bun run check:package
+      - run: bun run check:size
+      - run: bunx playwright install --with-deps chromium
+      - name: Test both packed packages in Vite and Next.js
+        run: bun run check:consumers
+      - name: Keep visual differences for review
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: component-diffs
+          path: test-results/**/*.png
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Pack and inspect the selected package
         env:
           PACKAGE: ${{ inputs.package }}
