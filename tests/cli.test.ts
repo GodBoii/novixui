@@ -23,13 +23,31 @@ function run(cwd: string, ...args: string[]) {
   });
 }
 
-test("CLI version and component list match the packages", () => {
+test("CLI version matches the package", () => {
   const cwd = fixture();
   expect(run(cwd, "--version").stdout.trim()).toBe(cli.version);
+});
+
+test("list and search produce machine-readable component names without changing the project", () => {
+  const cwd = fixture();
   const modules = Object.keys(react.exports)
     .filter((key) => ![".", "./styles.css", "./icons", "./tokens", "./animations"].includes(key))
     .map((key) => key.slice(2));
-  expect(JSON.parse(run(cwd, "list", "--json").stdout)).toEqual(modules);
+  const list = run(cwd, "list", "--json");
+  expect(list.status).toBe(0);
+  expect(JSON.parse(list.stdout)).toEqual(modules);
+
+  const search = run(cwd, "search", "button", "--json");
+  expect(search.status).toBe(0);
+  const matches = JSON.parse(search.stdout);
+  expect(matches).toEqual(expect.arrayContaining(["button", "icon-button"]));
+  expect(matches).toEqual(modules.filter((name) => name.includes("button")));
+
+  const noMatches = run(cwd, "search", "no-such-novix-component", "--json");
+  expect(noMatches.status).toBe(0);
+  expect(JSON.parse(noMatches.stdout)).toEqual([]);
+  expect(readdirSync(cwd)).toEqual([]);
+
   expect(run(cwd, "search", "BUTTON").stdout).toContain("icon-button");
 });
 
