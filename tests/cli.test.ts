@@ -17,10 +17,15 @@ afterEach(() => {
   for (const cwd of directories.splice(0)) rmSync(cwd, { recursive: true, force: true });
 });
 
-function run(cwd: string, ...args: string[]) {
-  return spawnSync(process.execPath, [resolve("packages/cli/bin/novix.js"), "--cwd", cwd, ...args], {
+function spawnCli(args: string[], cwd?: string) {
+  return spawnSync(process.execPath, [resolve("packages/cli/bin/novix.js"), ...args], {
+    cwd,
     encoding: "utf8",
   });
+}
+
+function run(cwd: string, ...args: string[]) {
+  return spawnCli(["--cwd", cwd, ...args]);
 }
 
 test("CLI version matches the package", () => {
@@ -33,17 +38,18 @@ test("list and search produce machine-readable component names without changing 
   const modules = Object.keys(react.exports)
     .filter((key) => ![".", "./styles.css", "./icons", "./tokens", "./animations"].includes(key))
     .map((key) => key.slice(2));
-  const list = run(cwd, "list", "--json");
+  const runJson = (...args: string[]) => spawnCli(["--cwd", cwd, ...args, "--json"], cwd);
+  const list = runJson("list");
   expect(list.status).toBe(0);
   expect(JSON.parse(list.stdout)).toEqual(modules);
 
-  const search = run(cwd, "search", "button", "--json");
+  const search = runJson("search", "button");
   expect(search.status).toBe(0);
   const matches = JSON.parse(search.stdout);
   expect(matches).toEqual(expect.arrayContaining(["button", "icon-button"]));
   expect(matches).toEqual(modules.filter((name) => name.includes("button")));
 
-  const noMatches = run(cwd, "search", "no-such-novix-component", "--json");
+  const noMatches = runJson("search", "no-such-novix-component");
   expect(noMatches.status).toBe(0);
   expect(JSON.parse(noMatches.stdout)).toEqual([]);
   expect(readdirSync(cwd)).toEqual([]);
